@@ -94,11 +94,11 @@ if st.button("🔍 문항 추천"):
     cluster_df = cluster_items(top_items, d_columns)
 
     # Z-score 시각화
-    st.subheader("Result")
+    st.subheader("검사결과")
     fig = plt.figure(figsize=(8, 4))
     plt.bar(predictor_cols, z_scores)
     plt.xticks(rotation=45)
-    plt.ylabel("Z-score")
+    plt.ylabel("검사결과")
     plt.title("검사결과")
     st.pyplot(fig)
 
