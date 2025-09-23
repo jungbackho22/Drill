@@ -8,7 +8,7 @@ from sklearn.neighbors import NearestNeighbors
 def load_data():
     df = pd.read_csv("cleaned_data.csv")
     importances = np.load("importances.npy")
-    predictor_cols = ['SRS 총점','SRS 사회적인식','SRS 사회인지','SRS 사회적의사소통','SRS 사회적동기','SRS 제한된 관심','SRS 사회적 의사소통 & 상호작용','VA 의사소통','VA 생활기술','VA 사회성','VA 적응행동']
+    predictor_cols = ['SR_TO','SR_AWA','SR_COG','SR_COM','SR_MOT','SR_RRB','SR_SCI','VA_COM','VA_DL','VA_SOC','VA_ABC']
     d_columns = [col for col in df.columns if col.startswith('D') and col[1:].isdigit()]
     return df, importances, predictor_cols, d_columns
 
@@ -38,7 +38,7 @@ if st.button("드릴 추천"):
     neighbor_df = df.iloc[indices[0]]
     item_means = neighbor_df[d_columns].mean().sort_values().head(20)
 
-    st.subheader("추천드릴 Top-20")
+    st.subheader("📌 추천드ㄹ Top-20")
     st.dataframe(pd.DataFrame({
         "문항": item_means.index,
         "예상 평균 점수": item_means.values.round(3)
