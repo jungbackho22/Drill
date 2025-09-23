@@ -70,8 +70,8 @@ def generate_html_report(user_input, z_scores, radar_b64, top_items, cluster_df)
 
 df, importances, predictor_cols, d_columns = load_data()
 
-st.title("📋 문항 추천기 (Difficulty-based + Z-score + Report)")
-st.write("점수를 입력하면 Z-score 기반 레이더 차트, Top-10 추천 문항, 클러스터, 보고서 다운로드까지 제공합니다.")
+st.title("드릴 추천기")
+st.write("점수를 입력하면 Top-10 추천 드릴, 보고서 제공합니다.")
 
 user_input = {}
 cols = st.columns(3)
