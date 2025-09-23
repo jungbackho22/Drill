@@ -10,8 +10,8 @@ import base64
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("cleaned_data.csv")
-    importances = np.load("importances.npy")
+    df = pd.read_csv("cleaned_data_cloud.csv")
+    importances = np.load("importances_cloud.npy")
     predictor_cols = ['SR_TO','SR_AWA','SR_COG','SR_COM','SR_MOT','SR_RRB','SR_SCI','VA_COM','VA_DL','VA_SOC','VA_ABC']
     d_columns = [col for col in df.columns if col.startswith('D') and col[1:].isdigit()]
     return df, importances, predictor_cols, d_columns
@@ -75,17 +75,15 @@ def generate_html_report(participant_id, row, df_base, predictors, item_cols):
 # 앱 시작
 df, importances, predictor_cols, d_columns = load_data()
 st.set_page_config(page_title="문항 추천기", layout="wide")
-st.title("📄 참가자별 문항 추천기 (HTML 다운로드 포함)")
+st.title("📄 문항 추천기 (고정 참가자)")
 
-id_input = st.text_input("🔍 참가자 ID를 입력하세요:", placeholder="예: ATUHE9X").strip()
+# 기본 참가자 (첫 번째)
+row = df.iloc[0]
+pid = row['ID']
+st.info(f"데모 참가자 ID: **{pid}**")
 
-if id_input:
-    row = df[df["ID"] == id_input]
-    if row.empty:
-        st.warning(f"ID '{id_input}' 를 찾을 수 없습니다.")
-    else:
-        row = row.iloc[0]
-        html_report = generate_html_report(id_input, row, df, predictor_cols, d_columns)
-        b64 = base64.b64encode(html_report.encode()).decode()
-        href = f'<a href="data:text/html;base64,{b64}" download="report_{id_input}.html">📥 HTML 보고서 다운로드</a>'
-        st.markdown(href, unsafe_allow_html=True)
+# 보고서 생성
+html_report = generate_html_report(pid, row, df, predictor_cols, d_columns)
+b64 = base64.b64encode(html_report.encode()).decode()
+href = f'<a href="data:text/html;base64,{b64}" download="report_{pid}.html">📥 HTML 보고서 다운로드</a>'
+st.markdown(href, unsafe_allow_html=True)
