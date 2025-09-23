@@ -38,7 +38,7 @@ if st.button("드릴 추천"):
     neighbor_df = df.iloc[indices[0]]
     item_means = neighbor_df[d_columns].mean().sort_values().head(20)
 
-    st.subheader("📌 추천드ㄹ Top-20")
+    st.subheader("추천드릴 Top-20")
     st.dataframe(pd.DataFrame({
         "문항": item_means.index,
         "예상 평균 점수": item_means.values.round(3)
