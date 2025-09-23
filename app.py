@@ -8,7 +8,7 @@ from sklearn.neighbors import NearestNeighbors
 def load_data():
     df = pd.read_csv("cleaned_data.csv")
     importances = np.load("importances.npy")
-    predictor_cols = ['SRS 총점','SRS 사회적인식','SRS 사회인지','SRS 사회적의사소통','SRS 사회적동기','SRS 제한된 관심','SRS 사회적 의사소통 & 상호작용','VA 의사소통','VA 생활기술','VA 사회성','VA_적응행동']
+    predictor_cols = ['SRS 총점','SRS 사회적인식','SRS 사회인지','SRS 사회적의사소통','SRS 사회적동기','SRS 제한된 관심','SRS 사회적 의사소통 & 상호작용','VA 의사소통','VA 생활기술','VA 사회성','VA 적응행동']
     d_columns = [col for col in df.columns if col.startswith('D') and col[1:].isdigit()]
     return df, importances, predictor_cols, d_columns
 
