@@ -86,7 +86,7 @@ if st.button("🔍 문항 추천"):
 
     # 추천 문항
     top_items = recommend_items_for_vector(df, user_input, predictor_cols, d_columns, k_neighbors=30, top_n=10)
-    st.subheader("📌 추천된 어려운 문항 Top-10")
+    st.subheader("Top-10 추천 드릴")
     st.dataframe(pd.DataFrame({"문항": top_items.index, "예상 평균 점수": top_items.values.round(2)}))
     st.bar_chart(top_items)
 
@@ -94,7 +94,7 @@ if st.button("🔍 문항 추천"):
     cluster_df = cluster_items(top_items, d_columns)
 
     # Z-score 시각화
-    st.subheader("📊 Z-score 기반 입력지표 (vs 전체 평균)")
+    st.subheader("검사결과")
     fig = plt.figure(figsize=(8, 4))
     plt.bar(predictor_cols, z_scores)
     plt.xticks(rotation=45)
