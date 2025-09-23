@@ -99,7 +99,7 @@ if st.button("🔍 문항 추천"):
     plt.bar(predictor_cols, z_scores)
     plt.xticks(rotation=45)
     plt.ylabel("Z-score")
-    plt.title("입력 Z-score (vs 집단 평균)")
+    plt.title("검사결과")
     st.pyplot(fig)
 
     # 보고서 생성 및 다운로드
